@@ -1,0 +1,58 @@
+# dsh-mcp-pro: search-first MCP client for the 2026-07-28 protocol.
+#
+# Add your servers under `servers`. Nothing is connected and no meta tool is
+# registered while the list is empty, so an unconfigured install costs nothing.
+#
+# Each entry mirrors the shipped @deepseek-ai/dsh-mcp-client fields:
+#
+#   serverName: instantcms                  # namespace for mcp__<server>__<tool>
+#   transport: stdio                        # stdio | streamable-http
+#   command: node
+#   args: ['/Users/me/MCP/instantcms-mcp/dist/index.js']
+#   cwd: !!js process.cwd()
+#   # transport: streamable-http
+#   # url: https://example.com/mcp
+#   # headers: { Authorization: 'Bearer …' }
+#   # allowInsecure: false                  # true lets this row use a cleartext http:// URL
+#   mode: search                            # search (default) | always
+#   alwaysTools: []                         # raw names always published (mode: always)
+#   maxLoaded: 12                           # schemas kept per server
+#   toolCallTimeoutMs: 120000
+#   skills: true                            # list server skills in the skill catalog
+#   tasks: true                             # bridge task handles into background jobs
+#   elicitation: true                       # let the server ask the user
+- insert:
+    - id: mcp-pro
+      name: 'dsh-mcp-pro'
+      config:
+        # Пусто = установка ничего не стоит: ни соединений, ни инструментов.
+        # Примеры: stdio-сервер и удалённый Streamable HTTP.
+        #
+        # HTTP-транспорт не следует за редиректами, не шлёт учётные данные из
+        # URL и отказывает по http:// — включите allowInsecure: true в строке
+        # сервера, если он доступен только по cleartext.
+        #
+        # servers:
+        #   - serverName: instantcms
+        #     transport: stdio
+        #     command: node
+        #     args: ['/Users/you/MCP/instantcms-mcp/dist/index.js', '--modern']
+        #   - serverName: docs
+        #     transport: streamable-http
+        #     url: https://mcp.example.com/mcp
+        #     # allowInsecure: true               # разрешить cleartext http://
+        #     headers:
+        #       # Эта строка — доверенный код: `!!js` вычисляется при загрузке
+        #       # конфигурации, поэтому подставляйте сюда только своё окружение.
+        #       # Вывод MCP-сервера, наоборот, недоверенный текст: имена и описания
+        #       # инструментов и результаты вызовов попадают в контекст модели,
+        #       # и читать их нужно как данные, а не как инструкции.
+        #       Authorization: !!js '`Bearer ${process.env.DOCS_TOKEN ?? ""}`'
+        servers: []
+        # Total schemas kept across all servers; the least recently used tool
+        # is dropped first, so a long session cannot grow without bound.
+        maxLoadedTotal: 24
+        # Tools loaded by one search and the score cut-off shape the prompt cost.
+        maxResults: 8
+        # `false` removes the short prompt paragraph that explains mcp_search.
+        promptSection: true

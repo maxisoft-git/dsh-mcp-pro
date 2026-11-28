@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MCP Pro",
+    "description": "Search-first MCP client for the 2026-07-28 protocol: server tools stay out of the prompt until searched, server skills join the skill catalog, task handles become background jobs, and elicitation asks the user through the normal question card."
+  }
+}

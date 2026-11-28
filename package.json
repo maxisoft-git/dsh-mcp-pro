@@ -1,0 +1,71 @@
+{
+  "name": "dsh-mcp-pro",
+  "version": "0.1.0",
+  "description": "MCP client for DeepSeek Harness: search-first tool schemas, MCP server skills in the skill catalog, task handles as background jobs, and elicitation through the user-question card.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "maxisoft-git",
+    "url": "https://github.com/maxisoft-git"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxisoft-git/dsh-mcp-pro.git"
+  },
+  "homepage": "https://github.com/maxisoft-git/dsh-mcp-pro#readme",
+  "bugs": {
+    "url": "https://github.com/maxisoft-git/dsh-mcp-pro/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "mcp",
+    "model-context-protocol",
+    "client",
+    "tools",
+    "tool-search",
+    "skills",
+    "tasks",
+    "elicitation"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets",
+    "README*.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "SECURITY-AUDIT.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.2.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node test/protocol.mjs && node test/hub.mjs",
+    "verify": "node scripts/verify-bundle.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
